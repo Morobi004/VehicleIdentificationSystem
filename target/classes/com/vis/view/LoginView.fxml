@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.vis.controller.LoginController"
+           style="-fx-background-color: #f0f4f8;">
+
+    <VBox alignment="CENTER" maxWidth="440"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 12;
+                 -fx-border-radius: 12;
+                 -fx-border-color: #e2e8f0;
+                 -fx-border-width: 1;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.13), 24, 0, 0, 6);">
+
+
+        <VBox alignment="CENTER" spacing="6"
+              style="-fx-background-color: linear-gradient(to bottom right, #1e3a5f, #2563eb);
+                     -fx-background-radius: 12 12 0 0;
+                     -fx-padding: 32 32 28 32;">
+            <Label text="🚗" style="-fx-font-size: 38px;"/>
+            <Label text="Vehicle Identification System"
+                   style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Sign in to continue"
+                   style="-fx-font-size: 12px; -fx-text-fill: #bfdbfe;"/>
+        </VBox>
+
+        <!-- Form -->
+        <VBox spacing="14" style="-fx-padding: 28 36 32 36;">
+
+
+            <VBox spacing="5">
+                <Label text=" Username"
+                       style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12px;"/>
+                <TextField fx:id="txtUsername" promptText="Enter your name or username"
+                           style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1;
+                                  -fx-border-radius: 6; -fx-background-radius: 6;
+                                  -fx-padding: 10 14; -fx-font-size: 13px;"/>
+            </VBox>
+
+
+            <VBox spacing="5">
+                <Label text="Select Your Role"
+                       style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12px;"/>
+                <ComboBox fx:id="cmbRole" maxWidth="Infinity" promptText="— Choose a role —"
+                          style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1;
+                                 -fx-border-radius: 6; -fx-background-radius: 6;
+                                 -fx-font-size: 13px; -fx-padding: 4 8;"/>
+            </VBox>
+
+
+            <VBox spacing="5">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Password"
+                           style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12px;"/>
+                    <Label text="(leave blank to use your name as password)"
+                           style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                </HBox>
+                <PasswordField fx:id="txtPassword" promptText="Password (optional for new users)"
+                               style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1;
+                                      -fx-border-radius: 6; -fx-background-radius: 6;
+                                      -fx-padding: 10 14; -fx-font-size: 13px;"/>
+            </VBox>
+
+
+            <Label fx:id="lblError" text="" wrapText="true"
+                   style="-fx-text-fill: #dc2626; -fx-font-size: 12px;"/>
+
+
+            <Button fx:id="btnLogin" text="Sign In" onAction="#onLogin" maxWidth="Infinity"
+                    style="-fx-background-color: #2563eb; -fx-text-fill: white;
+                           -fx-font-size: 14px; -fx-font-weight: bold;
+                           -fx-padding: 11 0; -fx-background-radius: 6; -fx-cursor: hand;"/>
+
+
+        </VBox>
+    </VBox>
+</StackPane>

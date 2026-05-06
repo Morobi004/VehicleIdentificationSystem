@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.vis.controller.HelloController"
+            styleClass="root-pane">
+
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="File">
+                    <MenuItem text="Refresh Data" fx:id="menuRefresh" onAction="#onRefresh"/>
+                    <MenuItem text="Export to CSV" fx:id="menuExport" onAction="#onExport"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exit" fx:id="menuExit" onAction="#onExit"/>
+                </Menu>
+                <Menu text="Modules">
+                    <MenuItem text="Workshop" onAction="#onShowWorkshop"/>
+                    <MenuItem text="Customers" onAction="#onShowCustomers"/>
+                    <MenuItem text="Police Reports" onAction="#onShowPolice"/>
+                </Menu>
+                <Menu text="Help">
+                    <MenuItem text="About" onAction="#onAbout"/>
+                </Menu>
+            </MenuBar>
+
+            <HBox alignment="CENTER_LEFT" spacing="16" style="-fx-background-color: linear-gradient(to right, #1e3a5f, #2563eb);">
+                <padding><Insets top="14" right="24" bottom="14" left="24"/></padding>
+                <VBox spacing="2">
+                    <Label text="Vehicle Identification System" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblCurrentUser" text="" style="-fx-text-fill: #bfdbfe; -fx-font-size: 12px;"/>
+                <Button fx:id="btnSearch" text="🔍 Quick Search" onAction="#onQuickSearch"/>
+                <Button text="🚪 Logout" onAction="#onLogout"
+                        style="-fx-background-color: rgba(220,38,38,0.8); -fx-text-fill: white;
+                               -fx-background-radius: 6; -fx-cursor: hand; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="6" minWidth="180" style="-fx-background-color: #1e3a5f; -fx-padding: 20 10 20 10;">
+            <padding><Insets top="0" right="0" bottom="0" left="0"/></padding>
+
+            <Label text="MODULE ACCESS PANEL" style="-fx-font-weight: bold; -fx-text-fill: #93c5fd;"/>
+            <Button fx:id="btnDashboard"  text="🏠 Dashboard" maxWidth="Infinity" onAction="#onShowDashboard"/>
+            <Button fx:id="btnVehicles"   text="🚗 Vehicles"  maxWidth="Infinity" onAction="#onShowVehicles"/>
+            <Button fx:id="btnCustomers"  text="👤 Customers" maxWidth="Infinity" onAction="#onShowCustomers"/>
+            <Button fx:id="btnWorkshop"   text="🔧 Workshop"  maxWidth="Infinity" onAction="#onShowWorkshop"/>
+            <Button fx:id="btnPolice"     text="🚔 Police"    maxWidth="Infinity" onAction="#onShowPolice"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Separator/>
+            <Label text="DB STATUS" style="-fx-font-weight: bold; -fx-text-fill: #93c5fd;"/>
+            <Label fx:id="lblDbStatus" text="⏳ Connecting…" wrapText="true"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentStack">
+            <!-- Dashboard Panel -->
+            <VBox fx:id="pnlDashboard" spacing="20" visible="true">
+                <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+                <Label text="Dashboard" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+                <HBox spacing="16">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="TOTAL VEHICLES" style="-fx-text-fill: #6c757d;"/>
+                        <Label fx:id="kpiVehicles" text="—" style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="CUSTOMERS" style="-fx-text-fill: #6c757d;"/>
+                        <Label fx:id="kpiCustomers" text="—" style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="SERVICE RECORDS" style="-fx-text-fill: #6c757d;"/>
+                        <Label fx:id="kpiServices" text="—" style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="POLICE REPORTS" style="-fx-text-fill: #6c757d;"/>
+                        <Label fx:id="kpiReports" text="—" style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="24" alignment="CENTER_LEFT">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Fleet Health Index"/>
+                        <ProgressBar fx:id="progressBarFleet" progress="0" maxWidth="Infinity"/>
+                        <Label fx:id="lblFleetPct" text="Calculating…" style="-fx-text-fill: #6c757d;"/>
+                    </VBox>
+                    <VBox spacing="6" alignment="CENTER">
+
+                        <ProgressIndicator fx:id="progressIndicator" progress="-1" prefWidth="56" prefHeight="56"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="8" VBox.vgrow="ALWAYS">
+                    <Label text="Recent Vehicles"/>
+                    <TableView fx:id="tblDashRecent" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="dashColReg" text="Registration" prefWidth="140"/>
+                            <TableColumn fx:id="dashColMake" text="Make" prefWidth="110"/>
+                            <TableColumn fx:id="dashColModel" text="Model" prefWidth="110"/>
+                            <TableColumn fx:id="dashColYear" text="Year" prefWidth="70"/>
+                            <TableColumn fx:id="dashColOwner" text="Owner" prefWidth="160"/>
+                            <TableColumn fx:id="dashColStatus" text="Status" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+
+            <!-- Vehicles Panel -->
+            <VBox fx:id="pnlVehicles" spacing="16" visible="false">
+                <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+                <Label text="Vehicles" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="txtVehicleSearch" promptText="Search by registration, make or model…" HBox.hgrow="ALWAYS"/>
+                    <Button text="Search" onAction="#onVehicleSearch"/>
+                    <Button text="Add New" onAction="#onVehicleAdd"/>
+
+                    <Button text="Refresh" onAction="#onVehicleRefresh"/>
+                </HBox>
+
+                <TableView fx:id="tblVehicles" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="vColId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="vColReg" text="Registration" prefWidth="130"/>
+                        <TableColumn fx:id="vColMake" text="Make" prefWidth="100"/>
+                        <TableColumn fx:id="vColModel" text="Model" prefWidth="100"/>
+                        <TableColumn fx:id="vColYear" text="Year" prefWidth="60"/>
+                        <TableColumn fx:id="vColOwner" text="Owner" prefWidth="130"/>
+                        <TableColumn fx:id="vColStatus" text="Status" prefWidth="90"/>
+                        <TableColumn fx:id="vColActions" text="Actions" prefWidth="130"/>
+                    </columns>
+                </TableView>
+
+                <Pagination fx:id="vehiclePagination" pageCount="1" currentPageIndex="0" maxPageIndicatorCount="8"/>
+            </VBox>
+
+            <!-- Customers Panel -->
+            <VBox fx:id="pnlCustomers" spacing="16" visible="false">
+                <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+                <Label text="Customers" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="txtCustomerSearch" promptText="Search customers…" HBox.hgrow="ALWAYS"/>
+                    <Button text="Search" onAction="#onCustomerSearch"/>
+                    <Button text="Add New" onAction="#onCustomerAdd"/>
+
+                </HBox>
+                <TableView fx:id="tblCustomers" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="cColId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="cColName" text="Name" prefWidth="130"/>
+                        <TableColumn fx:id="cColAddress" text="Address" prefWidth="160"/>
+                        <TableColumn fx:id="cColPhone" text="Phone" prefWidth="110"/>
+                        <TableColumn fx:id="cColEmail" text="Email" prefWidth="160"/>
+                        <TableColumn fx:id="cColActions" text="Actions" prefWidth="130"/>
+                    </columns>
+                </TableView>
+                <Pagination fx:id="customerPagination" pageCount="1" currentPageIndex="0" maxPageIndicatorCount="8"/>
+            </VBox>
+
+            <!-- Workshop Panel -->
+            <VBox fx:id="pnlWorkshop" spacing="16" visible="false">
+                <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+                <Label text="Workshop — Service Records" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="txtServiceSearch" promptText="Search by registration, type or description…" HBox.hgrow="ALWAYS"/>
+                    <Button text="Search" onAction="#onServiceSearch"/>
+                    <Button text="Add Record" onAction="#onServiceAdd"/>
+                    <Button text="Refresh" onAction="#onServiceRefresh"/>
+                </HBox>
+
+                <HBox spacing="16" VBox.vgrow="ALWAYS">
+                    <VBox spacing="8" prefWidth="210">
+                        <Label text="Service Types"/>
+                        <ScrollPane fitToWidth="true" prefHeight="420">
+                            <VBox fx:id="vboxServiceTypes" spacing="6">
+                                <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+                            </VBox>
+                        </ScrollPane>
+                    </VBox>
+                    <TableView fx:id="tblServices" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="sColId" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="sColReg" text="Registration" prefWidth="120"/>
+                            <TableColumn fx:id="sColDate" text="Date" prefWidth="100"/>
+                            <TableColumn fx:id="sColType" text="Type" prefWidth="110"/>
+                            <TableColumn fx:id="sColDesc" text="Description" prefWidth="160"/>
+                            <TableColumn fx:id="sColCost" text="Cost (M)" prefWidth="80"/>
+                            <TableColumn fx:id="sColActions" text="Actions" prefWidth="130"/>
+                        </columns>
+                    </TableView>
+                </HBox>
+            </VBox>
+
+            <!-- Police Panel -->
+            <VBox fx:id="pnlPolice" spacing="16" visible="false">
+                <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+                <Label text="Police Reports" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="txtReportSearch" promptText="Search by registration, type, officer or status…" HBox.hgrow="ALWAYS"/>
+                    <Button text="Search" onAction="#onReportSearch"/>
+                    <Button text="File Report" onAction="#onReportAdd"/>
+                    <Button text="Refresh" onAction="#onReportRefresh"/>
+                </HBox>
+                <TableView fx:id="tblReports" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="pColId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="pColReg" text="Registration" prefWidth="120"/>
+                        <TableColumn fx:id="pColDate" text="Date" prefWidth="90"/>
+                        <TableColumn fx:id="pColType" text="Type" prefWidth="90"/>
+                        <TableColumn fx:id="pColDesc" text="Description" prefWidth="170"/>
+                        <TableColumn fx:id="pColOfficer" text="Officer" prefWidth="120"/>
+                        <TableColumn fx:id="pColStatus" text="Status" prefWidth="80"/>
+                        <TableColumn fx:id="pColActions" text="Actions" prefWidth="130"/>
+                    </columns>
+                </TableView>
+                <Pagination fx:id="policePagination" pageCount="1" currentPageIndex="0" maxPageIndicatorCount="8"/>
+            </VBox>
+        </StackPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="16" alignment="CENTER_LEFT">
+            <padding><Insets top="6" right="16" bottom="6" left="16"/></padding>
+            <Label fx:id="lblStatus" text="Ready"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblClock" text=""/>
+        </HBox>
+    </bottom>
+</BorderPane>
